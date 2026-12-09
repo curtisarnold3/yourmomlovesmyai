@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Other Half of the Chip: SK hynix, HBM and the Memory Bet</title>
+<meta name="description" content="Episode 12 of the AI Stack series. How logic chips and memory chips work together when you ask a chatbot a question, why SK hynix is called the next Nvidia, and the best arguments for and against.">
+<style>
+:root{--bg:#070b14;--bg2:#0c1322;--panel:rgba(16,26,46,.78);--line:rgba(140,170,220,.18);--line2:rgba(140,170,220,.34);--ink:#e8eef9;--ink2:#b9c5dc;--ink3:#8091b0;
+--logic:#38d6f5;--mem:#f6b13c;--bull:#2dd4bf;--bear:#ff6b5e;--violet:#a78bfa;
+--head:"Avenir Next","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#14213f 0,transparent 60%),var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--logic)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;padding:8px 16px}
+.top b{font:700 14px var(--head);letter-spacing:.02em;white-space:nowrap}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.top nav a{font:600 12px var(--head);color:var(--ink2);text-decoration:none;padding:8px 10px;border-radius:8px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.top nav a:hover,.top nav a.on{background:rgba(255,255,255,.08);color:#fff}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+section{padding:64px 0 20px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.kick{font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px}
+h1{font:800 clamp(34px,7vw,60px)/1.05 var(--head);letter-spacing:-.02em;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--mem)}
+h2{font:700 clamp(26px,4.6vw,38px)/1.15 var(--head);letter-spacing:-.01em;margin:0 0 14px}
+h3{font:700 18px var(--head);margin:0 0 6px}
+p{margin:0 0 14px;color:var(--ink2)}
+p strong{color:var(--ink)}
+.lede{font-size:20px;color:var(--ink)}
+.hero{padding:70px 0 40px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.pill{font:600 13px var(--head);border:1px solid var(--line2);border-radius:999px;padding:7px 12px;color:var(--ink2);background:rgba(255,255,255,.03)}
+.pill.l{border-color:var(--logic);color:var(--logic)}.pill.m{border-color:var(--mem);color:var(--mem)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin:18px 0}
+.panel h3{margin-bottom:10px}
+.so{border-left:4px solid var(--mem);padding:6px 0 6px 14px;margin:18px 0 0;color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+button,.btn{font:600 14px var(--head);color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.12)}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:#07101f;border-color:var(--ink)}
+button[disabled]{opacity:.4;cursor:default}
+label{font:600 13px var(--head);color:var(--ink2);display:block;margin:10px 0 4px}
+input[type=range]{width:100%;accent-color:var(--mem);min-height:40px}
+select{font:600 14px var(--head);background:#0e1a30;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px;min-height:44px;width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card p{font-size:15px;margin:0 0 8px}
+.card.bull{border-top:3px solid var(--bull)}.card.bear{border-top:3px solid var(--bear)}
+.big{font:800 32px/1.1 var(--head);color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:4px;font:700 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:2px 7px 2px 5px;border-radius:6px;border:1px solid;vertical-align:middle;margin-left:4px;white-space:nowrap;cursor:help}
+.tag i{font-style:normal}
+.tag.verified{color:#6ee7a8;border-color:#2c8a5c}.tag.reported{color:#7cc4ff;border-color:#2f6aa8}.tag.calculated{color:#ffd37a;border-color:#a37a1c}.tag.hypothetical{color:#c9b3ff;border-color:#6d4fc2;border-style:dashed}.tag.unverified{color:#ff9d92;border-color:#a8433a;border-style:dotted}
+.legendtags{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink3);margin:10px 0 0}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--head);fill:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.scroll{overflow-x:auto}
+.out{font:700 22px var(--head);color:var(--mem)}
+.small{font-size:13.5px;color:var(--ink3)}
+.gauge{height:18px;border-radius:9px;background:linear-gradient(90deg,var(--bull),#e8d44d 50%,var(--bear));position:relative;margin:10px 0 6px}
+.gauge i{position:absolute;top:-5px;width:6px;height:28px;background:#fff;border-radius:3px;transform:translateX(-3px);box-shadow:0 0 0 2px #07101f}
+ol.src{padding-left:20px;font-size:14px;color:var(--ink2)}ol.src li{margin:0 0 6px}
+footer{padding:40px 0 80px;color:var(--ink3);font-size:14px}
+.stepbox{min-height:118px}
+.steptitle{font:700 19px var(--head);color:var(--ink);margin:0 0 4px}
+.hl{stroke-width:3}
+.node rect{fill:rgba(255,255,255,.04);stroke:var(--line2);stroke-width:1.5;transition:.25s}
+.node.on rect{fill:rgba(246,177,60,.16);stroke:var(--mem);stroke-width:3}
+.node.onl rect{fill:rgba(56,214,245,.16);stroke:var(--logic);stroke-width:3}
+.node text{font-size:13px}
+.node .sub{font-size:11px;fill:var(--ink3)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the story</a>
+<header class="top"><b>The <span style="color:var(--mem)">Memory</span> Bet · Ep. 12</b>
+<nav id="nav" aria-label="Chapters"></nav></header>
+<main id="main">
+
+<section class="hero"><div class="wrap">
+<p class="kick">Episode 12 · The AI stack</p>
+<h1>The other half of the chip: why people call SK hynix <em>the next Nvidia</em></h1>
+<p class="lede">A famous 167-page investor letter called SK hynix the Nvidia of the next era. The odd part: SK hynix doesn't make the AI brains. It makes the memory the brains can't work without. Let's find out how the two halves fit together, who gets paid at each layer, and what a skeptic would say back.</p>
+<div class="pills"><span class="pill l">Logic chips: CPU · GPU · ASIC</span><span class="pill m">Memory chips: DRAM · HBM · NAND</span></div>
+<p class="small">Every number on this page wears a tag so you know how far to trust it. <tg s="verified" src="s1"></tg> from a company document · <tg s="reported" src="s3"></tg> from press or analysts · <tg s="calculated"></tg> arithmetic we did · <tg s="hypothetical"></tg> a toy example · <tg s="unverified"></tg> we couldn't confirm. Hover or focus a tag to see its source. This is education, not investment advice. The letter's wording comes from a video walkthrough of it that we were given, and we haven't checked it against the letter itself <tg s="unverified" src="s7"></tg>.</p>
+</div></section>
+
+<section id="halves"><div class="wrap">
+<p class="kick">Chapter 1</p>
+<h2>Two halves of every AI chip</h2>
+<p>The AI hardware world splits cleanly in two. <strong style="color:var(--logic)">Logic chips</strong> do the math. <strong style="color:var(--mem)">Memory chips</strong> hold what the math needs. Think of a painter. The logic chip is the painter. The memory is the palette of paint within reach, and the storage closet where the spare paint lives.</p>
+<div class="panel"><h3>Logic: from most flexible to most specialized</h3>
+<div class="btns" role="tablist" aria-label="Logic chip types" id="logicTabs"></div>
+<div id="logicOut" aria-live="polite"></div>
+<svg viewBox="0 0 600 40" role="img" aria-label="Spectrum from most flexible (CPU) to least flexible and fastest at one job (ASIC)"><defs><linearGradient id="sp"><stop offset="0" stop-color="#38d6f5"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect x="0" y="12" width="600" height="8" rx="4" fill="url(#sp)"/><text x="0" y="36" font-size="12">more flexible, slower per job</text><text x="600" y="36" font-size="12" text-anchor="end">less flexible, fastest at one job</text><circle id="spDot" cx="40" cy="16" r="10" fill="#fff"/></svg>
+</div>
+<p>GPUs and ASICs together are called <strong>accelerators</strong>. The ASIC makers you hear about are mostly designing chips for hyperscalers such as Google and Amazon. Broadcom and Marvell are the two biggest partners helping them do it. Startups like Cerebras, Groq and Etched also build specialized chips.</p>
+<div class="panel"><h3>Memory: the palette, the closet, and the new fast lane</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Type</th><th>Painter analogy</th><th>What it is</th><th>Main makers</th></tr></thead><tbody id="memTable"></tbody></table></div></div>
+<p>Here's the catch. Regular DRAM isn't fast enough to feed an AI accelerator. So makers stack several DRAM chips into a tower and bolt it right beside the logic chip, inside the same package. That tower is <strong>HBM</strong>, high-bandwidth memory. It's the part of memory that behaves like a strategic resource.</p>
+<p class="so">What this means: AI chips are a pair. The GPU is the painter, HBM is the paint within arm's reach. Neither earns anything alone.</p>
+</div></section>
+
+<section id="ask"><div class="wrap">
+<p class="kick">Chapter 2</p>
+<h2>What happens when you ask a chatbot a question</h2>
+<p>Step through one request. Watch which chip is busy at each moment.</p>
+<div class="panel">
+<svg viewBox="0 0 640 250" role="img" aria-label="Diagram of a request moving between you, a server CPU with DRAM, a GPU with HBM, and flash storage" id="flow">
+<g class="node" id="n-you"><rect x="10" y="95" width="110" height="60" rx="12"/><text x="65" y="122" text-anchor="middle">You</text><text class="sub" x="65" y="140" text-anchor="middle">phone or laptop</text></g>
+<g class="node" id="n-cpu"><rect x="200" y="20" width="190" height="70" rx="12"/><text x="295" y="47" text-anchor="middle">Server CPU</text><text class="sub" x="295" y="65" text-anchor="middle">runs the serving software</text><text class="sub" x="295" y="80" text-anchor="middle">+ its own DDR5 DRAM</text></g>
+<g class="node" id="n-gpu"><rect x="200" y="160" width="190" height="70" rx="12"/><text x="295" y="187" text-anchor="middle">GPU (accelerator)</text><text class="sub" x="295" y="205" text-anchor="middle">does the math</text><text class="sub" x="295" y="220" text-anchor="middle">+ HBM towers in the package</text></g>
+<g class="node" id="n-ssd"><rect x="480" y="95" width="150" height="60" rx="12"/><text x="555" y="122" text-anchor="middle">SSD storage</text><text class="sub" x="555" y="140" text-anchor="middle">NAND flash, the closet</text></g>
+<g stroke="#5b6b8c" stroke-width="2" fill="none"><path d="M120 115 L200 60"/><path d="M295 90 L295 160"/><path d="M390 190 L480 140"/><path d="M390 55 L480 105"/></g>
+<circle id="packet" r="9" fill="#fff" cx="65" cy="125"/>
+</svg>
+<div class="stepbox" aria-live="polite"><div class="steptitle" id="stTitle"></div><div id="stBody" style="color:var(--ink2)"></div></div>
+<div class="btns"><button id="stPrev">Back</button><button id="stNext">Next step</button><span id="stCount" class="small" style="align-self:center"></span></div>
+</div>
+<p>The key moment is step 7. To produce <em>each</em> new word-piece, the GPU has to read the model's weights out of HBM. A big model has hundreds of billions of weights. That's a lot of reading, and it happens for every token. So how fast the memory can feed the GPU often matters as much as how fast the GPU can compute. People call that limit the <strong>memory wall</strong>.</p>
+<p class="so">What this means: the logic chip sets the ceiling on math. The memory sets how often the math gets fed. A chatbot answer is mostly the second problem.</p>
+</div></section>
+
+<section id="wall"><div class="wrap">
+<p class="kick">Chapter 3</p>
+<h2>The memory wall, with a calculator</h2>
+<p>A simple upper bound: if every token needs one full read of the active weights, then tokens per second for one user is about <em>memory bandwidth ÷ bytes of active weights</em>. It ignores the KV cache, networking and software overhead, so real systems do worse. Still, it shows why bandwidth is the currency. <tg s="calculated"></tg></p>
+<div class="panel"><div class="grid2"><div>
+<label for="cModel">Model (illustrative sizes)</label><select id="cModel"><option value="0">70B dense</option><option value="1">405B dense</option><option value="2">1T mixture-of-experts, 32B active</option></select>
+<label for="cPrec">Number precision</label><select id="cPrec"><option value="2">16-bit (2 bytes per weight)</option><option value="1" selected>8-bit (1 byte)</option><option value="0.5">4-bit (0.5 byte)</option></select>
+<label for="cGpu">Accelerator memory</label><select id="cGpu"></select>
+<label for="cBatch">Users served at once: <b id="cBatchV">1</b></label><input type="range" id="cBatch" min="0" max="7" value="0" step="1" aria-valuetext="1 user">
+</div><div id="cOut" aria-live="polite"></div></div>
+<p class="small" id="cNote"></p></div>
+<p class="small">Model sizes are made-up examples <tg s="hypothetical"></tg>. Bandwidth and capacity per accelerator are published specs as we recall them and weren't re-checked this session <tg s="unverified" src="s8"></tg>. The Rubin line is a vendor-stated target for a chip not yet in volume <tg s="reported" src="s8"></tg>.</p>
+<p class="so">What this means: memory does two jobs. Capacity decides how many GPUs it takes to hold a model. Bandwidth decides how fast each of them can answer. Both scale with how much HBM you can buy.</p>
+</div></section>
+
+<section id="stack"><div class="wrap">
+<p class="kick">Chapter 4</p>
+<h2>Why HBM is hard to make, and why it eats other memory</h2>
+<p>An HBM tower is DRAM dies thinned to a sliver, stacked, and wired together with thousands of tiny vertical connections called through-silicon vias (TSVs). A logic die sits at the bottom of the tower and talks to the GPU. Taller towers hold more memory, but heat, yield and alignment get harder with every layer.</p>
+<div class="panel"><div class="btns" id="hbmBtns" role="group" aria-label="Layers in the stack"></div>
+<svg viewBox="0 0 640 270" id="stackSvg" role="img" aria-label="Cutaway of an HBM stack beside a GPU"></svg>
+<p class="small" id="stackNote"></p></div>
+<h3>The wafer trade-off</h3>
+<p>Each DRAM wafer can become ordinary DRAM or HBM. Industry trackers commonly say a bit of HBM uses roughly three times the wafer area of a bit of mainstream DRAM, because of the stacking, the larger dies and the yield loss <tg s="reported" src="s6"></tg>. Slide the share of wafers sent to HBM and see what happens to total bits <tg s="hypothetical"></tg>.</p>
+<div class="panel"><label for="wShare">Share of DRAM wafers going to HBM: <b id="wShareV">10%</b></label><input type="range" id="wShare" min="0" max="60" value="10"><label for="wPen">Wafer penalty for HBM: <b id="wPenV">3x</b></label><input type="range" id="wPen" min="2" max="4" step="0.5" value="3"><div id="wOut" aria-live="polite"></div></div>
+<p>That's why the HBM boom can squeeze regular DRAM, phones and PCs included. A maker that shifts wafers to HBM gets fewer total bits out of the same factories. It's one reason memory prices rose so sharply when AI demand arrived. Samsung's memory chips sold at about 3.7 times last year's average price in the first nine months of 2026 <tg s="reported" src="s3"></tg>.</p>
+<p class="so">What this means: HBM isn't just another product line. It's a product that pulls capacity away from every other kind of memory.</p>
+</div></section>
+
+<section id="players"><div class="wrap">
+<p class="kick">Chapter 5</p>
+<h2>Who sells the memory</h2>
+<p>Three companies make nearly all the world's DRAM, and the same three make HBM: <strong>SK hynix</strong>, <strong>Samsung</strong> and <strong>Micron</strong>. For flash storage (NAND) the field also includes <strong>Kioxia</strong> and <strong>Sandisk</strong>, which make NAND only. SK hynix also owns a large stake in Kioxia <tg s="verified" src="s1"></tg>.</p>
+<div class="panel"><h3>HBM revenue share: different trackers, different dates</h3><div id="shareChart"></div>
+<p class="small">Notes: the first two bars are IDC figures quoted in SK hynix's own US listing filing, where only SK hynix's share was given <tg s="reported" src="s2"></tg>. The third is a Counterpoint split passed along by a secondary website, and its parts add to 101% <tg s="unverified" src="s4"></tg>. Trackers define "HBM revenue" differently, so don't compare bars across sources too tightly.</p></div>
+<p>The direction is the story. SK hynix led the pack, then Samsung's HBM4 push and Micron's capacity build began eating into that lead. A leader with half of a market isn't the same as a leader with two thirds.</p>
+<p class="so">What this means: SK hynix is the HBM leader, not the only supplier. That shapes the Nvidia comparison later.</p>
+</div></section>
+
+<section id="hynix"><div class="wrap">
+<p class="kick">Chapter 6</p>
+<h2>SK hynix by the numbers</h2>
+<p>The profit curve is what lit the fuse. Flip between revenue and operating profit, in trillions of South Korean won (KRW).</p>
+<div class="panel"><div class="btns" id="finBtns" role="group" aria-label="Metric"></div><div id="finChart"></div>
+<p class="small">Source: SK hynix quarterly releases. The Q3 2026 figures are preliminary and unaudited <tg s="verified" src="s1"></tg>. Margins are ours, from the rounded figures <tg s="calculated"></tg>. Q2 2025 and Q4 2025 are omitted because we didn't pull them.</p></div>
+<div class="grid3">
+<div class="card"><div class="big">80%</div><p>Operating margin in Q3 2026, versus 47% a year earlier <tg s="verified" src="s1"></tg>. Few hardware businesses ever see that.</p></div>
+<div class="card"><div class="big">₩98.7T</div><p>Net cash at the end of Q3 2026: cash of ₩114.5T minus borrowings of ₩15.8T <tg s="verified" src="s1"></tg>.</p></div>
+<div class="card"><div class="big">&gt;50%</div><p>Share of 2027 and 2028 capacity covered by long-term agreements with 14 major customers. Terms typically run five years, with prices that move inside an agreed range <tg s="verified" src="s1"></tg>.</p></div>
+</div>
+<div class="panel"><h3>Reading the fine print</h3>
+<p>Net profit in Q3 fell 58% from Q2 while operating profit rose 38%. The press ties the gap to non-operating items such as a large valuation loss on investment assets and a currency loss <tg s="reported" src="s3"></tg>. That's a reminder to read operating results and net results separately.</p>
+<p>The biggest customer, presumed to be Nvidia, was 14.8% of sales in the first nine months of 2026, down from 27% a year earlier. A second customer was 10.1% <tg s="reported" src="s3"></tg>. Customers are spreading out, as chips for Google, Amazon and AMD grow.</p></div>
+<p class="so">What this means: the profits are real and enormous right now. The open question is how long a business with this shape can keep them.</p>
+</div></section>
+
+<section id="bull"><div class="wrap">
+<p class="kick">Chapter 7</p>
+<h2>The case that memory is the next GPU boom</h2>
+<p>This is the strongest version, the one a bull would give you.</p>
+<div class="grid2" id="bullCards"></div>
+<p class="so">What this means: if you believe the demand story, memory is the bottleneck of the bottleneck, and the sellers hold the pricing power.</p>
+</div></section>
+
+<section id="bear"><div class="wrap">
+<p class="kick">Chapter 8</p>
+<h2>The case that it isn't</h2>
+<p>And this is the strongest version of the skeptic's reply.</p>
+<div class="grid2" id="bearCards"></div>
+<p class="so">What this means: the bear case isn't that AI fails. It's that memory has always been a boom-and-bust business, and nothing guarantees this time rewrites the rules.</p>
+</div></section>
+
+<section id="stress"><div class="wrap">
+<p class="kick">Chapter 9</p>
+<h2>Stress-test the cycle</h2>
+<p>Memory makers' old problem: factories take years to build, demand moves in months. When both sides guess wrong, prices swing hard. Move the sliders to see the arithmetic of a glut. This is a toy, not a forecast <tg s="hypothetical"></tg>.</p>
+<div class="panel"><label for="sD">Demand growth next year for HBM bits: <b id="sDV">40%</b></label><input type="range" id="sD" min="-20" max="120" value="40">
+<label for="sS">Supply growth next year for HBM bits: <b id="sSV">40%</b></label><input type="range" id="sS" min="0" max="120" value="40">
+<div class="gauge" aria-hidden="true"><i id="gMark"></i></div><div class="small" style="display:flex;justify-content:space-between"><span>shortage: sellers set the price</span><span>glut: buyers set the price</span></div>
+<div id="sOut" aria-live="polite" class="out" style="margin-top:8px"></div><p class="small" id="sNote"></p></div>
+<p>For scale, one analyst firm recently cut its 2028 HBM bit-demand forecast by about 30%, and trimmed its 2028 accelerator spending forecast from $1.054 trillion to $758 billion. Even so, it still has 2028 spending up about 21% from $627 billion in 2027 <tg s="reported" src="s3"></tg>. So a cut to a forecast is not the same as shrinking demand, but the memory makers' capacity plans were built on the bigger number.</p>
+<p class="so">What this means: you don't need demand to fall for a glut. You only need supply to grow faster than demand for a few quarters.</p>
+</div></section>
+
+<section id="analogy"><div class="wrap">
+<p class="kick">Chapter 10</p>
+<h2>Is SK hynix really "the Nvidia of the next era"?</h2>
+<p>An analogy is useful until it hides the differences. Here are the places it works and the places it strains.</p>
+<div class="panel scroll" tabindex="0" role="region" aria-label="Comparison table"><table><thead><tr><th>Question</th><th>Nvidia</th><th>SK hynix</th></tr></thead><tbody id="cmpTable"></tbody></table></div>
+<p>A fair reading: SK hynix may well be <em>a</em> key winner of this era. What's less clear is whether it can be a winner of the <em>same kind</em>. Nvidia's edge is a design ecosystem that's hard to copy. A memory maker's edge is manufacturing skill that rivals are trying hard to match.</p>
+<p class="so">What this means: you can believe in the memory boom without believing in the Nvidia comparison. They're two separate bets.</p>
+</div></section>
+
+<section id="watch"><div class="wrap">
+<p class="kick">Chapter 11</p>
+<h2>What to watch next</h2>
+<div class="grid2" id="watchCards"></div>
+<div class="panel"><h3>Epilogue: what this page can't tell you</h3>
+<p>We don't know whether memory is the next GPU, or the next cycle. We know the two halves of the chip are a pair, that the memory half has had a spectacular run, and that its makers' own filings say demand outruns supply through 2030 <tg s="verified" src="s1"></tg>. We also know every earlier memory boom ended. The honest question isn't "will it end." It's "how much of the next few years is already in the price."</p>
+<p class="small">Related episodes: <a href="/who-makes-ai-chips/" target="_top">Who makes AI chips</a> · <a href="/nvidia-dollar/" target="_top">Where Nvidia's dollar goes</a> · <a href="/circular-finance/" target="_top">The Loop</a> · <a href="/burry-depreciation/" target="_top">Burry and depreciation</a> · <a href="/situational-awareness/" target="_top">Situational Awareness</a>.</p></div>
+</div></section>
+
+<section id="sources"><div class="wrap">
+<p class="kick">Sources</p>
+<h2>Where the numbers came from</h2>
+<ol class="src" id="srcList"></ol>
+<p class="small">Press figures were read from the articles named; we did not re-derive them. Some sources were machine-translated from Korean. Not investment advice.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Part of <b>Your Mom Loves My AI</b>. Built Dec 2026 from the sources above. Check anything you plan to act on.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var SRC={
+s1:{t:"SK hynix, 3Q26 financial results release (Oct 28, 2026; preliminary, unaudited)",u:"https://news.skhynix.com/en/q3-2026-business-results/"},
+s2:{t:"SK hynix Form F-1 (SEC), quoting IDC HBM share estimates",u:"https://www.sec.gov/Archives/edgar/data/0002120882/000119312526280172/d32785df1.htm"},
+s3:{t:"Korea JoongAng Daily, 'Samsung, SK hynix face AI memory doubts despite record profits as shares slide' (Nov 22, 2026)",u:"https://www.koreajoongangdaily.com/business/samsung-sk-hynix-face-ai-memory-doubts-despite-record-profits-as-shares-slide/12984231"},
+s4:{t:"Silicon Analysts, HBM4 market share 2026 (secondary; cites Counterpoint)",u:"https://siliconanalysts.com/analysis/hbm4-market-share-race-2026"},
+s5:{t:"VLSI Korea, Bernstein memory price peak test",u:"https://www.vlsi.kr/en/memory-peak-bernstein-test-en/"},
+s6:{t:"Invezz, 'Micron stock: could doubling HBM capacity create an oversupply headwind?' (Sep 2026)",u:"https://invezz.com/news/2026/09/07/micron-stock-could-doubling-hbm-capacity-create-an-oversupply-headwind/"},
+s7:{t:"Video walkthrough of the Situational Awareness investor letter, supplied by the episode's author (not checked against the letter)",u:""},
+s8:{t:"Nvidia public product specifications, recalled from memory and not re-fetched for this episode",u:""}};
+var order=[];
+function tagHTML(s,src){var g={verified:"✓",reported:"◔",calculated:"ƒ",hypothetical:"?",unverified:"!"}[s];
+var m={verified:"Verified: from a primary document",reported:"Reported: from press or an analyst",calculated:"Calculated by us from the numbers shown",hypothetical:"Hypothetical: an illustrative example",unverified:"Unverified: could not be confirmed"}[s];
+var st=SRC[src];if(st)m+=" · "+st.t;
+return '<span class="tag '+s+'" tabindex="0" title="'+m.replace(/"/g,"&quot;")+'" aria-label="'+m.replace(/"/g,"&quot;")+'"><i aria-hidden="true">'+g+'</i>'+s+'</span>';}
+function T(s,src){return tagHTML(s,src);}
+document.querySelectorAll("tg").forEach(function(e){var s=document.createElement("span");s.innerHTML=tagHTML(e.getAttribute("s"),e.getAttribute("src"));e.replaceWith(s.firstChild);});
+var $=function(i){return document.getElementById(i)};
+// nav
+var chs=[["halves","Two halves"],["ask","One question"],["wall","Memory wall"],["stack","HBM"],["players","Players"],["hynix","SK hynix"],["bull","Bull"],["bear","Bear"],["stress","Stress test"],["analogy","Nvidia?"],["watch","Watch"],["sources","Sources"]];
+$("nav").innerHTML=chs.map(function(c){return '<a href="#'+c[0]+'">'+c[1]+'</a>'}).join("");
+// logic tabs
+var LOGIC=[
+{k:"CPU",pos:40,a:"The master painter",d:"Can paint anything, but works one stroke after another. Flexible and slow at big parallel jobs.",mk:"Intel, AMD",role:"In an AI server it runs the serving software and feeds the accelerators. Each CPU has its own DRAM."},
+{k:"GPU",pos:230,a:"A thousand painters with small brushes",d:"Thousands of small cores work in parallel, like pixels in a video game. That turns out to fit AI math perfectly.",mk:"Nvidia (the poster child), AMD",role:"The main AI accelerator today, paired with HBM in the same package."},
+{k:"ASIC",pos:560,a:"A giant custom stamp",d:"Built for one job. Fastest at it, takes years to design, and can only print the pattern it was made for.",mk:"Designed by hyperscalers like Google and Amazon with partners Broadcom and Marvell; startups Cerebras, Groq, Etched",role:"Can be built for training and inference, or inference only. Also paired with HBM."}];
+var lt=$("logicTabs");
+LOGIC.forEach(function(x,i){var b=document.createElement("button");b.textContent=x.k;b.setAttribute("role","tab");b.setAttribute("aria-selected",i==1);b.onclick=function(){selL(i)};lt.appendChild(b)});
+function selL(i){var x=LOGIC[i];[].forEach.call(lt.children,function(b,j){b.setAttribute("aria-selected",j==i)});
+$("spDot").setAttribute("cx",x.pos);
+$("logicOut").innerHTML='<h3 style="color:var(--logic)">'+x.k+' · '+x.a+'</h3><p>'+x.d+'</p><p><strong>Makers:</strong> '+x.mk+'<br><strong>In the AI stack:</strong> '+x.role+'</p>';}
+selL(1);
+var MEM=[
+["SRAM / caches","Pockets of the apron","Tiny, ultra fast memory built into the logic chip itself.","Built by the logic chip makers"],
+["HBM","Paint tubes stacked on the easel","DRAM stacked vertically and sealed beside the accelerator for very high bandwidth.","SK hynix, Samsung, Micron"],
+["DRAM (DDR5)","The palette","Fast working memory. Loses everything when power is off. Sits next to CPUs.","SK hynix, Samsung, Micron"],
+["NAND flash","The storage closet","Keeps data with the power off. Slower, much cheaper per byte. Used in SSDs.","Samsung, SK hynix (incl. Solidigm), Micron, Kioxia, Sandisk"]];
+$("memTable").innerHTML=MEM.map(function(r){return "<tr><td><b style='color:var(--mem)'>"+r[0]+"</b></td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td></tr>"}).join("");
+// stepper
+var STEPS=[
+{t:"You hit send",b:"Your words travel over the internet to a data center. Nothing has touched a chip yet.",on:["you"],pk:[65,125]},
+{t:"A server is picked",b:"A routing layer sends your request to a server, for example one holding eight accelerators.",on:["cpu"],pk:[160,85]},
+{t:"The model is already waiting in HBM",b:"When the server started, the model's weights were copied from SSD flash storage into the HBM next to each GPU. That load is slow, so it's done once, ahead of time.",on:["ssd","gpu"],pk:[555,125],l:["ssd","gpu"]},
+{t:"The CPU turns words into tokens",b:"The CPU runs the serving software. It chops your text into tokens (word pieces), using its own DRAM as working memory.",on:["cpu"],pk:[295,55]},
+{t:"Tokens go to the GPUs",b:"The CPU hands the tokens down to the accelerators.",on:["cpu","gpu"],pk:[295,125],l:["gpu"]},
+{t:"The GPU reads your prompt",b:"First it processes everything you typed at once. This part is mostly math-limited, which GPUs love.",on:["gpu"],pk:[372,176],l:["gpu"]},
+{t:"For every new token: read the weights from HBM",b:"Now it writes the answer one token at a time. For each one, the GPU streams the model's active weights out of HBM. This is where the memory wall bites: the math is quick, the reading takes time.",on:["gpu"],pk:[372,176],l:["gpu"],hot:true},
+{t:"The CPU turns tokens back into words",b:"Finished tokens return to the CPU, which converts them to text and streams it out.",on:["cpu"],pk:[295,55]},
+{t:"You see the answer, and it gets logged",b:"Words appear on your screen. Conversation records and logs go to SSD storage, the flash closet.",on:["you","ssd"],pk:[65,125]}];
+var si=0;
+function drawStep(){var s=STEPS[si];["you","cpu","gpu","ssd"].forEach(function(k){var n=$("n-"+k);n.setAttribute("class","node"+(s.on.indexOf(k)>=0?(k=="gpu"||k=="cpu"?" onl":" on"):""))});
+// memory-ish nodes use amber, logic cyan
+["gpu"].forEach(function(k){var n=$("n-"+k);if(s.hot)n.setAttribute("class","node on")});
+var p=$("packet");p.setAttribute("cx",s.pk[0]);p.setAttribute("cy",s.pk[1]);
+$("stTitle").textContent=(si+1)+". "+s.t;$("stBody").textContent=s.b;$("stCount").textContent="Step "+(si+1)+" of "+STEPS.length;
+$("stPrev").disabled=si==0;$("stNext").disabled=si==STEPS.length-1;}
+$("stPrev").onclick=function(){if(si>0){si--;drawStep()}};$("stNext").onclick=function(){if(si<STEPS.length-1){si++;drawStep()}};drawStep();
+// calculator
+var GPUS=[{n:"Nvidia H100-class: 80 GB, 3.35 TB/s",c:80,b:3.35,s:"verified-ish"},{n:"Nvidia B200-class: 192 GB, 8 TB/s",c:192,b:8},{n:"Nvidia Rubin-class (target): 288 GB, ~22 TB/s",c:288,b:22}];
+GPUS.forEach(function(g,i){var o=document.createElement("option");o.value=i;o.textContent=g.n;$("cGpu").appendChild(o)});$("cGpu").value=1;
+var MODELS=[{tot:70,act:70},{tot:405,act:405},{tot:1000,act:32}];var BATCH=[1,2,4,8,16,32,64,128];
+function calc(){var m=MODELS[+$("cModel").value],pr=+$("cPrec").value,g=GPUS[+$("cGpu").value],bt=BATCH[+$("cBatch").value];
+$("cBatchV").textContent=bt;$("cBatch").setAttribute("aria-valuetext",bt+" users");
+var wGB=m.tot*pr,aGB=m.act*pr,n=Math.max(1,Math.ceil(wGB/(g.c*0.85))); // 15% headroom for cache
+var perUser=(n*g.b*1000)/aGB,agg=perUser*bt;
+$("cOut").innerHTML='<p class="small" style="margin:0">Weights in memory</p><div class="out">'+fmt(wGB)+' GB</div>'
++'<p class="small" style="margin:8px 0 0">Accelerators needed just to hold them (keeping 15% free)</p><div class="out">'+n+'</div>'
++'<p class="small" style="margin:8px 0 0">Upper bound, tokens per second per user</p><div class="out">'+fmt(perUser)+'</div>'
++'<p class="small" style="margin:8px 0 0">All '+bt+' users together, if the GPU stays memory-bound</p><div class="out">'+fmt(agg)+'</div>';
+$("cNote").innerHTML='Batching shares one read of the weights across many users, which is why serving many people at once is so much cheaper per token. It stops helping when math or the KV cache (the conversation memory) becomes the limit, so the big numbers are ceilings, not predictions. '+T("calculated");}
+function fmt(x){return x>=100?Math.round(x).toLocaleString():(Math.round(x*10)/10).toString()}
+["cModel","cPrec","cGpu","cBatch"].forEach(function(i){$(i).addEventListener("input",calc)});calc();
+// HBM stack svg
+var layers=12;
+var hb=$("hbmBtns");[8,12,16].forEach(function(n){var b=document.createElement("button");b.textContent=n+"-high";b.setAttribute("aria-pressed",n==12);b.onclick=function(){layers=n;[].forEach.call(hb.children,function(x){x.setAttribute("aria-pressed",x===b)});drawStack()};hb.appendChild(b)});
+function drawStack(){var s='',x0=80,w=170,top=30,h=Math.min(14,170/layers),base=top+layers*(h+2);
+s+='<rect x="30" y="'+(base+6)+'" width="520" height="14" rx="4" fill="#26334f"/><text x="540" y="'+(base+36)+'" text-anchor="end" font-size="11">package base (interposer)</text>';
+s+='<rect x="'+x0+'" y="'+base+'" width="'+w+'" height="8" fill="#a77b2a"/><text x="'+(x0+w/2)+'" y="'+(base+22+20)+'" text-anchor="middle" font-size="11" fill="#f6b13c" style="fill:#f6b13c">base logic die</text>';
+for(var i=0;i<layers;i++){var y=base-(i+1)*(h+2)+2;s+='<rect x="'+x0+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="rgba(246,177,60,'+(0.35+0.5*i/layers)+')" stroke="#f6b13c" stroke-width="0.6"/>'}
+for(var t=0;t<6;t++){var tx=x0+14+t*(w-28)/5;s+='<line x1="'+tx+'" y1="'+(top)+'" x2="'+tx+'" y2="'+base+'" stroke="#fff" stroke-opacity=".6" stroke-dasharray="2 3"/>'}
+s+='<text x="'+(x0+w/2)+'" y="'+(top-10)+'" text-anchor="middle" font-size="12" style="fill:#e8eef9">'+layers+' DRAM dies, thinned and stacked</text>';
+s+='<rect x="330" y="'+(base-80)+'" width="200" height="88" rx="10" fill="rgba(56,214,245,.18)" stroke="#38d6f5" stroke-width="2"/><text x="430" y="'+(base-32)+'" text-anchor="middle" font-size="14" style="fill:#38d6f5">GPU / accelerator</text><text x="430" y="'+(base-14)+'" text-anchor="middle" font-size="11">logic die</text>';
+s+='<path d="M250 '+(base-4)+' L330 '+(base-4)+'" stroke="#fff" stroke-width="3"/><text x="290" y="'+(base-12)+'" text-anchor="middle" font-size="10">very wide link</text>';
+s+='<text x="'+(x0+w+8)+'" y="'+(top+16)+'" font-size="11">dashed lines = TSVs</text>';
+$("stackSvg").setAttribute("viewBox","0 0 640 "+(base+50));$("stackSvg").innerHTML=s;
+$("stackNote").innerHTML="More layers means more capacity per tower but more heat to remove and more chances for one bad die to ruin the whole stack. Drawing is schematic, not to scale.";}
+drawStack();
+function wafer(){var s=+$("wShare").value/100,p=+$("wPen").value;$("wShareV").textContent=Math.round(s*100)+"%";$("wPenV").textContent=p+"x";
+var bits=(1-s)+s/p;var loss=(1-bits)*100;
+$("wOut").innerHTML='<p style="margin:8px 0 0">Total bits made from the same wafers, compared with a no-HBM world: <span class="out">'+(bits*100).toFixed(1)+'%</span></p><p class="small">So '+loss.toFixed(1)+'% fewer total bits, even before any growth in demand. Toy numbers.</p>';}
+$("wShare").oninput=wafer;$("wPen").oninput=wafer;wafer();
+// share chart
+(function(){var rows=[["2025 (IDC)",63.2,null,null,"reported"],["Q1 2026 (IDC)",56.4,null,null,"reported"],["Q2 2026 (Counterpoint via a secondary site)",50,33,18,"unverified"]];
+var s='<svg viewBox="0 0 640 210" role="img" aria-label="HBM revenue share of SK hynix over three snapshots: 63.2 percent, 56.4 percent, and about 50 percent with Samsung at 33 and Micron at 18">';
+rows.forEach(function(r,i){var y=14+i*66,W=600;s+='<text x="0" y="'+(y+10)+'" font-size="13" style="fill:#e8eef9">'+r[0]+'</text>';var x=0;
+var segs=r[2]==null?[[r[1],"#f6b13c","SK hynix "+r[1]+"%"],[100-r[1],"#2a3654","Everyone else "+(100-r[1]).toFixed(1)+"%"]]:[[r[1],"#f6b13c","SK hynix "+r[1]+"%"],[r[2],"#38d6f5","Samsung "+r[2]+"%"],[r[3],"#a78bfa","Micron "+r[3]+"%"]];
+segs.forEach(function(g){var wd=W*g[0]/(r[2]==null?100:(r[1]+r[2]+r[3]));s+='<rect x="'+x+'" y="'+(y+18)+'" width="'+wd+'" height="30" fill="'+g[1]+'" stroke="#070b14"/><text x="'+(x+6)+'" y="'+(y+38)+'" font-size="12" style="fill:'+(g[1]=="#2a3654"?"#b9c5dc":"#07101f")+';font-weight:700">'+g[2]+'</text>';x+=wd});});
+s+='</svg>';$("shareChart").innerHTML=s;})();
+// financials
+var FIN=[["Q3 25",24.449,11.383],["Q1 26",52.576,37.610],["Q2 26",79.319,60.543],["Q3 26",104.616,83.334]];
+var fm=0;var fb=$("finBtns");["Revenue","Operating profit"].forEach(function(n,i){var b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",i==0);b.onclick=function(){fm=i;[].forEach.call(fb.children,function(x){x.setAttribute("aria-pressed",x===b)});drawFin()};fb.appendChild(b)});
+function drawFin(){var mx=110,s='<svg viewBox="0 0 640 280" role="img" aria-label="Bar chart of SK hynix '+(fm?"operating profit":"revenue")+' in trillions of won: '+FIN.map(function(r){return r[0]+" "+r[fm+1]}).join(", ")+'">';
+FIN.forEach(function(r,i){var v=r[fm+1],hh=v/mx*190,x=40+i*145,mg=(r[2]/r[1]*100).toFixed(1);
+s+='<rect x="'+x+'" y="'+(220-hh)+'" width="90" height="'+hh+'" rx="6" fill="'+(fm?"#2dd4bf":"#f6b13c")+'"/><text x="'+(x+45)+'" y="'+(212-hh)+'" text-anchor="middle" font-size="15" font-weight="700" style="fill:#e8eef9">₩'+v.toFixed(1)+'T</text><text x="'+(x+45)+'" y="243" text-anchor="middle" font-size="13">'+r[0]+'</text><text x="'+(x+45)+'" y="262" text-anchor="middle" font-size="12" style="fill:#8091b0">op. margin '+mg+'%</text>'});
+s+='</svg>';$("finChart").innerHTML=s}
+drawFin();
+// bull / bear
+var BULL=[
+["Reading the weights is the work","Chatbot answers are limited by memory bandwidth as much as by math. Every new generation of accelerator carries more HBM. That ties memory demand to every dollar of accelerator spending. "+T("calculated")],
+["Hard to make, few can do it","Only three companies make HBM at scale, and stacking dozens of thinned dies without ruining yield took years to learn. SK hynix says tight supply will persist through 2030 because leading-edge processes are hard and new fabs take time to build "+T("verified","s1")+"."],
+["Customers locked in, with floors","SK hynix has long-term agreements with 14 major customers, covering more than half of 2027 and 2028 capacity, with prices that move within an agreed range "+T("verified","s1")+". Press reports say such deals include price floors and advance payments "+T("reported","s3")+". That blunts a downturn."],
+["The profits are funding discipline","With ₩98.7T of net cash "+T("verified","s1")+" the company can pay out roughly ₩100T to shareholders this year "+T("verified","s1")+" and still invest. One analyst expects Samsung to flex its supply to protect prices "+T("reported","s3")+"."],
+["Demand is broadening beyond one buyer","Nvidia's share of SK hynix sales fell from 27% to 14.8% as Google and others grew "+T("reported","s3")+". An analyst split of 2027 HBM demand: Nvidia 38%, Google 37%, AMD 13% "+T("reported","s3")+". More buyers means less single-customer risk."],
+["Next products make memory smarter","HBM4 adds a customizable logic base die and began shipping in earnest in Q3 2026. The company expects it to pass HBM3E in volume and revenue in Q4 "+T("verified","s1")+". Custom parts are harder to swap between suppliers."]];
+var BEAR=[
+["Memory has always cycled","DRAM is a commodity with long factory lead times. High prices pay for new factories, which later flood the market. One broker expects DRAM prices to peak within about 12 months "+T("reported","s5")+". Past booms ended even when demand kept growing."],
+["Everyone is building at once","Micron is reported to be doubling HBM capacity to roughly 100,000 wafers a month by end of 2026 "+T("reported","s6")+", Samsung is back in the race with HBM4, and SK hynix says its own investment will rise significantly next year "+T("verified","s1")+". If demand slows faster than the ramp, shortage becomes surplus."],
+["The leader is losing share","SK hynix's HBM share slid from 63.2% in 2025 to 56.4% in Q1 2026 "+T("reported","s2")+", and a secondary source puts it near 50% in Q2 "+T("unverified","s4")+". The more qualified suppliers there are, the more buyers can haggle."],
+["Forecasts are being cut","One research firm trimmed its 2028 HBM bit-demand forecast about 30% and its 2028 accelerator-spend forecast from $1.054T to $758B "+T("reported","s3")+". An analyst bank flags about 30% of new US data-center capacity for 2028 as facing regulatory risk "+T("reported","s3")+"."],
+["The contracts are softer than they sound","Neither company discloses contract terms, and both say volumes and delivery can change with customer demand. Nvidia's own filing says some supply commitments can be canceled or rescheduled before formal orders "+T("reported","s3")+". Prices move inside a range "+T("verified","s1")+", so a floor protects the downside but a range limits the upside too."],
+["The market already priced a lot in","Both Korean memory stocks were reported at about half their peaks by late November, even after record results "+T("reported","s3")+". And a headline result can hide swings: Q3 net profit fell 58% from Q2 on non-operating losses "+T("reported","s3")+"."],
+["Your best customers are your biggest risk","HBM sales ride on AI buildouts financed in part by debt and circular deals, the subject of our episode on The Loop. If neoclouds or labs stumble, orders can slow. Samsung's chip executive puts neoclouds at about 8% of the market and doesn't expect a threat "+T("reported","s3")+"."]];
+function cards(id,arr,cls){$(id).innerHTML=arr.map(function(c){return '<div class="card '+cls+'"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>'}).join("")}
+cards("bullCards",BULL,"bull");cards("bearCards",BEAR,"bear");
+// stress
+function stress(){var d=+$("sD").value,s=+$("sS").value;$("sDV").textContent=d+"%";$("sSV").textContent=s+"%";
+var gap=(1+s/100)/(1+d/100)-1;var pos=Math.max(0,Math.min(1,0.5+gap*1.6));$("gMark").style.left=(pos*100)+"%";
+var lab=gap<-0.1?"Tight: demand outruns supply":gap<0.1?"Roughly balanced":gap<0.25?"Softening: supply pulls ahead":"Glut risk: supply well ahead";
+$("sOut").textContent=lab+" ("+(gap>=0?"+":"")+(gap*100).toFixed(0)+"% supply vs demand)";
+$("sNote").innerHTML="One year only. Real gluts build up over several years, and inventories, contracts and spot prices all move at different speeds. "+T("hypothetical");
+$("gMark").parentNode.setAttribute("aria-hidden","true");}
+$("sD").oninput=stress;$("sS").oninput=stress;stress();
+// compare
+var CMP=[
+["What's the moat?","The CUDA software ecosystem, networking and system design. Developers are trained on it.","Manufacturing yield and packaging know-how. Real, but rivals are catching up."],
+["How many real rivals?","AMD plus customers' own chips, but Nvidia is the clear volume leader.","Two direct rivals at scale, Samsung and Micron, both with HBM4."],
+["Is the product standardized?","No. Systems and software differ and lock customers in.","Largely yes: HBM follows industry specs, so buyers can qualify a second source."],
+["What's the margin?","Very high.","80% operating margin in Q3 2026 "+T("verified","s1")+". High margins invite capacity from rivals."],
+["How steady is the business?","Mostly platform-driven.","Historically cyclical. This time long-term agreements may soften it "+T("reported","s3")+"."],
+["Who are the customers?","Hyperscalers, labs, neoclouds.","Largely the same buyers, and Nvidia is the biggest, though less so than before "+T("reported","s3")+"."]];
+$("cmpTable").innerHTML=CMP.map(function(r){return "<tr><td><b>"+r[0]+"</b></td><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"}).join("");
+// watch
+var WATCH=[["Contract vs. spot prices","If spot DRAM keeps sliding while contract prices rise, that's an early sign that buyers are stocking up rather than consuming. One report puts the gap above 20% "+T("unverified")+"."],
+["HBM4 and HBM4E qualification","Who gets approved on Nvidia's next platform, and for how much volume, decides share for the next two years."],
+["Capex guidance","Watch how much SK hynix, Samsung and Micron plan to spend next year. A sharp rise is the classic start of the next glut."],
+["Customer capex growth","One broker expects the big US cloud providers' capex growth to fall from 53% in 2027 to 14% in 2028 "+T("reported","s3")+". Slower growth is not shrinkage, but memory makers' plans assume the faster one."],
+["The shape of the new contracts","Do they hold up if prices fall? Terms are not public. Any disclosed renegotiation would be a major signal."],
+["Efficiency breakthroughs","Models that need less memory per answer would loosen the wall, so any compression or architecture gain matters."]];
+$("watchCards").innerHTML=WATCH.map(function(c){return '<div class="card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>'}).join("");
+// sources
+$("srcList").innerHTML=Object.keys(SRC).map(function(k){var s=SRC[k];return '<li id="src-'+k+'">'+(s.u?'<a href="'+s.u+'" target="_blank" rel="noopener">'+s.t+'</a>':s.t)+'</li>'}).join("");
+// scroll spy
+var links=[].slice.call(document.querySelectorAll("#nav a"));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle("on",l.getAttribute("href")=="#"+e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
+chs.forEach(function(c){var el=$(c[0]);if(el)io.observe(el)});
+})();
+</script>
+</body>
+</html>

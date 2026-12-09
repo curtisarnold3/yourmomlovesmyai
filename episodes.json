@@ -110,5 +110,14 @@
     "dek": "Where one $100 goes as it circles through chips, clouds, labs and lenders: how big it gets, how many hands are on it, and how much of it is real new money.",
     "dir": "11-circular-finance",
     "kind": "episode"
+  },
+  {
+    "slug": "memory-wall",
+    "num": "12",
+    "short": "Memory",
+    "title": "The Other Half of the Chip: SK hynix, HBM and the Memory Bet",
+    "dek": "How logic and memory chips work together when you ask a chatbot a question, why SK hynix is called the next Nvidia, and the best arguments for and against.",
+    "dir": "12-memory-wall",
+    "kind": "episode"
   }
 ]
