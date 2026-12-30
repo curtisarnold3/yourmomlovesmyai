@@ -21,7 +21,12 @@ vercel.json                Clean URLs (/neoclouds/), cache headers
 
 URLs: `/sand-to-thought/`, `/who-makes-ai-chips/`, `/sector-pulse/`, `/nvidia-dollar/`,
 `/situational-awareness/` (coming soon), `/open-vs-closed/`, `/neoclouds/`,
-`/neocloud-contagion/`, `/ai-kill-switch/`, `/burry-depreciation/`, `/ai-cake-3d/`, `/circular-finance/`, `/memory-wall/`.
+`/neocloud-contagion/`, `/ai-kill-switch/`, `/burry-depreciation/`, `/ai-cake-3d/`, `/circular-finance/`, `/memory-wall/`, `/bubbles-and-golden-ages/`.
+
+## Publication dates
+
+`published` and `updated` in `episodes.json` show on each page and on `/timestamps/`.
+When a page changes, edit `updated`, run `python3 scripts/stamp.py`, then `python3 scripts/build.py`.
 
 ## Why the episodes are framed instead of merged
 

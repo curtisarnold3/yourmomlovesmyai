@@ -10,7 +10,7 @@ Episode content itself lives untouched in pages/<dir>/.
 Run from the repo root:  python3 scripts/build.py
 Add an episode: drop its files in pages/<dir>/, add an entry to episodes.json, re-run.
 """
-import json, html, os
+import json, html, os, glob, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "Your Mom Loves My AI"
@@ -18,6 +18,18 @@ DOMAIN = "https://yourmomlovesmyai.com"
 TAGLINE = "The AI stack, explained: interactive visual documentaries from sand to stock price."
 EPS = json.load(open(os.path.join(ROOT, "episodes.json")))
 esc = html.escape
+
+
+def day(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d:%b} {d.day}, {d.year}"
+
+
+def dateline(e):
+    s = f'Published <time datetime="{e["published"]}">{day(e["published"])}</time>'
+    if e["updated"] != e["published"]:
+        s += f' &middot; Updated <time datetime="{e["updated"]}">{day(e["updated"])}</time>'
+    return s
 
 
 def label(e):
@@ -102,7 +114,8 @@ for e in EPS:
         src = f'/pages/{e["dir"]}/'
         page += f"""
 <div class="framewrap"><iframe src="{src}" data-src="{src}" title="{esc(e["title"])}" allow="fullscreen; clipboard-write" allowfullscreen></iframe></div>
-<noscript><p style="padding:80px 20px"><a href="{src}">Open {esc(e["title"])}</a></p></noscript>"""
+<noscript><p style="padding:80px 20px"><a href="{src}">Open {esc(e["title"])}</a></p></noscript>
+<div class="pubbar"><span>{dateline(e)}</span><a href="/timestamps/">Verify</a></div>"""
     page += '\n<script src="/assets/nav.js" defer></script>\n</body></html>\n'
     write(f'{e["slug"]}.html', page)
 
@@ -120,7 +133,7 @@ for e in EPS:
     # whole card is a link; companion link sits inside, so use a stretched-link pattern
     cards.append(f'<article class="card"><a href="/{e["slug"]}/" style="text-decoration:none;color:inherit;display:contents">'
                  f'<div class="thumb" style="background-image:url(/assets/thumbs/{e["slug"]}.jpg)"></div>'
-                 f'<div class="body"><div class="num">EPISODE {e["num"]}</div><h3>{esc(e["title"])}</h3><p>{esc(e["dek"])}</p></div></a>'
+                 f'<div class="body"><div class="num">EPISODE {e["num"]}<span class="date">{day(e["published"])}</span></div><h3>{esc(e["title"])}</h3><p>{esc(e["dek"])}</p></div></a>'
                  f'{"<div class=body style=padding-top:0>" + comp + "</div>" if comp else ""}</article>')
 for c in EPS:
     if c.get("live"):
@@ -144,6 +157,7 @@ home = head(f"{SITE} — The AI stack, explained", TAGLINE, "/") + nav(None) + f
   <div class="livegrid">{''.join(live_cards)}</div>
   <footer class="site">
     <span>&copy; yourmomlovesmyai.com</span>
+    <span><a href="/timestamps/">Publication dates and timestamp proofs</a></span>
     <span>Teaching models, not investment advice. Figures are sourced on each page; judgment calls are labelled.</span>
   </footer>
 </main>
@@ -155,6 +169,35 @@ write("index.html", home)
 write("404.html", head(f"Not found — {SITE}", TAGLINE, "/404") + nav(None) + """
 <main class="soonpage"><div><div class="n">404</div><h1>That page wandered off.</h1>
 <p>It might have moved when the series got its new home.</p><a class="cta" href="/">Back to all episodes &rarr;</a></div></main>
+<script src="/assets/nav.js" defer></script></body></html>
+""")
+
+# ---- publication dates and timestamp proofs ----
+rows = "".join(
+    f'<tr><td><a href="/{e["slug"]}/">{esc(e["title"])}</a></td><td>{day(e["published"])}</td><td>{day(e["updated"])}</td></tr>'
+    for e in EPS if e.get("published"))
+snaps = ""
+for m in sorted(glob.glob(os.path.join(ROOT, "timestamps", "*", "manifest.sha256")), reverse=True):
+    d = os.path.basename(os.path.dirname(m))
+    proof = (f' &middot; <a href="/timestamps/{d}/manifest.sha256.ots" download>OpenTimestamps proof</a>'
+             if os.path.exists(m + ".ots") else "")
+    snaps += f'<li>{day(d)}: <a href="/timestamps/{d}/manifest.sha256">list of file fingerprints</a>{proof}</li>'
+write("timestamps.html", head(f"Publication dates — {SITE}", "When each page was published, and how to check it.", "/timestamps/") + nav(None) + f"""
+<main class="home stamps">
+  <h1>When each page was published</h1>
+  <p>Markets move. These records let you check what a page said, and by when, after the fact.</p>
+  <div class="tablewrap"><table><thead><tr><th>Page</th><th>Published</th><th>Last updated</th></tr></thead><tbody>{rows}</tbody></table></div>
+  <h2>Timestamp proofs</h2>
+  <ul>{snaps}</ul>
+  <h2>How to check one</h2>
+  <ol>
+    <li>Save the page file, for example <code>curl -O https://yourmomlovesmyai.com/pages/13-bubbles-and-golden-ages/index.html</code></li>
+    <li>Get its fingerprint with <code>shasum -a 256 index.html</code> and find the same line in the list above. A page edited since that snapshot will not match; use the file from the public repository at that time.</li>
+    <li>Download the list and its <code>.ots</code> proof, then check them at <a href="https://opentimestamps.org" target="_blank" rel="noopener">opentimestamps.org</a>. The proof ties the list to a Bitcoin block, which nobody can backdate. A new proof can take a few hours to be confirmed.</li>
+  </ol>
+  <h2>What this does and does not prove</h2>
+  <p>A proof shows that a file existed by the date of its Bitcoin block. It does not show the file was first written then. The publication dates above, for pages older than the first proof, rest on the commit history of the <a href="https://github.com/curtisarnold3/yourmomlovesmyai/commits/main" target="_blank" rel="noopener">public repository</a>, which is good evidence but weaker. Live market data changes hourly and is not covered.</p>
+</main>
 <script src="/assets/nav.js" defer></script></body></html>
 """)
 

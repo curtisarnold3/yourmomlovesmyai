@@ -6,7 +6,9 @@
     "title": "Sand to Thought",
     "dek": "How quartz sand becomes wafers, transistors, GPUs, data centers and, finally, an AI answer.",
     "dir": "01-sand-to-thought",
-    "kind": "episode"
+    "kind": "episode",
+    "published": "2026-11-14",
+    "updated": "2026-11-18"
   },
   {
     "slug": "who-makes-ai-chips",
@@ -15,7 +17,9 @@
     "title": "Who Actually Makes AI Chips?",
     "dek": "Follow one AI processor from a customer's order through design, fabs and packaging to a finished rack.",
     "dir": "02-who-makes-ai-chips",
-    "kind": "episode"
+    "kind": "episode",
+    "published": "2026-11-14",
+    "updated": "2026-11-18"
   },
   {
     "slug": "sector-pulse",
@@ -26,7 +30,9 @@
     "dir": "02b-sector-pulse",
     "kind": "companion",
     "parent": "who-makes-ai-chips",
-    "live": true
+    "live": true,
+    "published": "2026-11-14",
+    "updated": "2026-11-14"
   },
   {
     "slug": "nvidia-dollar",
@@ -35,7 +41,9 @@
     "title": "Tracing $1 of Nvidia Sales",
     "dek": "Where one dollar of Nvidia revenue goes: profit, cash, investments and promises across the AI economy.",
     "dir": "03-nvidia-dollar",
-    "kind": "episode"
+    "kind": "episode",
+    "published": "2026-11-14",
+    "updated": "2026-11-18"
   },
   {
     "slug": "situational-awareness",
@@ -44,7 +52,9 @@
     "title": "Situational Awareness",
     "dek": "How a powerful AI thesis became a leveraged long/short trade, and why the trade broke in July 2026.",
     "dir": "04-situational-awareness",
-    "kind": "episode"
+    "kind": "episode",
+    "published": "2026-11-14",
+    "updated": "2026-11-14"
   },
   {
     "slug": "open-vs-closed",
@@ -53,7 +63,9 @@
     "title": "Open vs. Closed AI Models",
     "dek": "How model weights, inference and compute are reshaping who wins in AI.",
     "dir": "05-open-vs-closed",
-    "kind": "episode"
+    "kind": "episode",
+    "published": "2026-11-14",
+    "updated": "2026-11-18"
   },
   {
     "slug": "neoclouds",
@@ -62,7 +74,9 @@
     "title": "Neoclouds",
     "dek": "How the new GPU-rental clouds finance their empires, and who's holding the debt.",
     "dir": "06-neoclouds",
-    "kind": "episode"
+    "kind": "episode",
+    "published": "2026-11-14",
+    "updated": "2026-11-18"
   },
   {
     "slug": "neocloud-contagion",
@@ -73,7 +87,9 @@
     "dir": "06b-neocloud-contagion",
     "kind": "companion",
     "parent": "neoclouds",
-    "live": true
+    "live": true,
+    "published": "2026-11-14",
+    "updated": "2026-11-14"
   },
   {
     "slug": "ai-kill-switch",
@@ -82,7 +98,9 @@
     "title": "Nvidia's AI Kill Switch",
     "dek": "How AI agents run, how policies fence them in, and how hardware can quarantine a rogue one.",
     "dir": "07-ai-kill-switch",
-    "kind": "episode"
+    "kind": "episode",
+    "published": "2026-11-14",
+    "updated": "2026-11-18"
   },
   {
     "slug": "burry-depreciation",
@@ -91,7 +109,9 @@
     "title": "Burry & the AI Depreciation Question",
     "dek": "How a GPU's assumed useful life changes depreciation, earnings, P/E and what the stocks are worth.",
     "dir": "09-burry-depreciation",
-    "kind": "episode"
+    "kind": "episode",
+    "published": "2026-11-14",
+    "updated": "2026-11-18"
   },
   {
     "slug": "ai-cake-3d",
@@ -100,7 +120,9 @@
     "title": "The AI Cake in 3D",
     "dek": "Huang's five-layer cake as five glass planes: 122 companies and every sourced deal strung between energy, chips, infrastructure, models and apps.",
     "dir": "10-ai-cake-3d",
-    "kind": "episode"
+    "kind": "episode",
+    "published": "2026-11-18",
+    "updated": "2026-11-18"
   },
   {
     "slug": "circular-finance",
@@ -109,7 +131,9 @@
     "title": "The Loop: Follow $100 Around the AI Money Loop",
     "dek": "Where one $100 goes as it circles through chips, clouds, labs and lenders: how big it gets, how many hands are on it, and how much of it is real new money.",
     "dir": "11-circular-finance",
-    "kind": "episode"
+    "kind": "episode",
+    "published": "2026-11-20",
+    "updated": "2026-11-20"
   },
   {
     "slug": "memory-wall",
@@ -118,6 +142,19 @@
     "title": "The Other Half of the Chip: SK hynix, HBM and the Memory Bet",
     "dek": "How logic and memory chips work together when you ask a chatbot a question, why SK hynix is called the next Nvidia, and the best arguments for and against.",
     "dir": "12-memory-wall",
-    "kind": "episode"
+    "kind": "episode",
+    "published": "2026-12-09",
+    "updated": "2026-12-09"
+  },
+  {
+    "slug": "bubbles-and-golden-ages",
+    "num": "13",
+    "short": "Golden ages",
+    "title": "Bubbles and golden ages",
+    "dek": "Five technological revolutions, two kinds of money, and where crypto and AI might sit.",
+    "dir": "13-bubbles-and-golden-ages",
+    "kind": "episode",
+    "published": "2026-12-30",
+    "updated": "2026-12-30"
   }
 ]

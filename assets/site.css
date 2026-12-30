@@ -112,3 +112,14 @@ main.soonpage p{color:var(--muted);max-width:46ch;margin:0 auto 26px;line-height
 @media (min-width:861px){
   .drawer{right:auto;width:400px;border:1px solid var(--line2);border-radius:14px;margin-top:6px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:8px}
 }
+
+/* publication date strip and timestamp page */
+.framewrap{bottom:28px}
+.pubbar{position:fixed;left:0;right:0;bottom:0;height:28px;display:flex;align-items:center;justify-content:center;gap:12px;font:11.5px var(--mono);color:var(--muted);border-top:1px solid var(--line);white-space:nowrap}
+.pubbar a{color:var(--cyan)}
+.card .num .date{color:var(--muted)}
+main.stamps{max-width:760px;line-height:1.6}
+main.stamps a{color:var(--cyan)}
+main.stamps code{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+main.stamps table{width:100%;border-collapse:collapse;font-size:14px}
+main.stamps th,main.stamps td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
