@@ -201,4 +201,13 @@ write("timestamps.html", head(f"Publication dates — {SITE}", "When each page w
 <script src="/assets/nav.js" defer></script></body></html>
 """)
 
+# ---- sitemap and robots.txt ----
+pages = [("/", max(e["updated"] for e in EPS if e.get("updated")))]
+pages += [(f'/{e["slug"]}/', e.get("updated")) for e in EPS if e["kind"] != "soon"]
+pages.append(("/timestamps/", None))
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+      + "".join(f"  <url><loc>{DOMAIN}{p}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for p, d in pages)
+      + "</urlset>\n")
+write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+
 print("built", len(EPS), "episode pages + home + 404")
